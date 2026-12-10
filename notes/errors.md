@@ -12,10 +12,6 @@ Not hit at runtime, found while reading the source. `IfcLoader.autoSetWasm()` re
 
 The fragments worker has the same CDN issue: the docs use `FragmentsManager.getWorker()`, which fetches it from unpkg. I import `@thatopen/fragments/worker?url` instead so Vite ships it with the build. Checked in the network tab that nothing goes to unpkg.
 
-## 2026-12-09, preview tool wanted a launch.json in the parent folder
-
-The in-app preview only reads `.claude/launch.json` from the root folder, which is shared with my other projects. I ran `npm run dev` from the shell and pointed the browser at localhost instead. Not a code problem.
-
 ## 2026-12-09, spaces had no storey and ignored the storey toggle
 
 Clicking a room showed Storey "-". Revit puts IfcSpace under the storey with IfcRelAggregates, not containment, so `ContainedInStructure` is empty. In the panel I now fall back to `Decomposes` when the parent is an IfcBuildingStorey.
@@ -37,3 +33,7 @@ Happened after I switched to `world.camera.fitToItems()`. It animates the camera
 ## 2026-12-09, chunk size warning on build
 
 `vite build` warns that `index-*.js` is over 500 kB (4.9 MB, 778 kB gzipped). That's @thatopen/components as one bundle, so there's nothing useful to split. Raised `chunkSizeWarningLimit` in vite.config.js. Still open, and probably not worth fixing: the fragments worker is copied unminified (1.3 MB) because the package only exports `worker.mjs`, not `worker.min.mjs`.
+
+## 2026-12-10, first Pages deploy
+
+No errors. The first Deploy run passed in 43 s. The live site loads the Duplex in about 2.3 s, and the wasm and worker are served from the Pages domain. I was worried the ignored `public/wasm/` would leave the build without the wasm, but `prebuild` runs inside `npm run build` on the runner as well, so it gets copied there too.

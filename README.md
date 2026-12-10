@@ -4,7 +4,11 @@ A small browser viewer for IFC building models. It opens a sample model straight
 
 It runs entirely in the browser (the IFC is converted on the client), so it can be hosted as a static site on GitHub Pages.
 
-![Duplex sample with the roof storey and ceilings hidden and a party wall selected](notes/screenshot.jpg)
+Live: https://ranmdy.github.io/ifc-web-viewer/
+
+![Duplex sample on the live site, with the roof storey and ceilings hidden and an exterior door selected](notes/screenshot.jpg)
+
+The screenshot is from the deployed site. The Roof storey and IFCCOVERING are switched off so you can see into Level 2, and the front door is selected, which shows its Pset_DoorCommon and the Revit property sets that came with the export.
 
 ## Running it
 
@@ -39,9 +43,11 @@ I also tested loading a second file with `Building-Structural.ifc` from https://
 
 ## Deploying to GitHub Pages
 
-`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with the official Pages actions. In the repo settings, set Pages > Source to "GitHub Actions".
+`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with the official Pages actions. Pages > Source in the repo settings is set to "GitHub Actions". A push takes under a minute to go live.
 
-A project page is served from `/<repo-name>/`, so the workflow passes `BASE_PATH=/<repo-name>/` to Vite. For a `<user>.github.io` repo, set it to `/` instead.
+A project page is served from `/<repo-name>/`, so the workflow passes `BASE_PATH=/<repo-name>/` to Vite, which here works out to `/ifc-web-viewer/`. For a `<user>.github.io` repo it would have to be `/` instead.
+
+`public/wasm/` is in .gitignore, so the repo never holds the wasm. In CI, `npm run build` triggers the `prebuild` script, which copies `web-ifc.wasm` out of node_modules after `npm ci`. That way the wasm always matches the web-ifc version in the lockfile. On the live site I checked the network tab: the model, wasm and worker all come from `ranmdy.github.io`, and nothing goes to unpkg.
 
 ## Known limits
 
