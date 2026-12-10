@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IFC Viewer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>IFC Viewer</strong>
+      <label class="button">
+        Open .ifc
+        <input id="file-input" type="file" accept=".ifc" hidden />
+      </label>
+      <button id="load-sample" type="button">Reload sample</button>
+      <span id="status"></span>
+    </header>
+
+    <main>
+      <div id="viewer"></div>
+
+      <aside id="sidebar">
+        <section>
+          <h2>Selected element</h2>
+          <div id="properties"><p class="hint">Click an element in the model.</p></div>
+        </section>
+        <section>
+          <h2>Storeys</h2>
+          <div id="storey-list"></div>
+          <h2>Categories</h2>
+          <div id="category-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <div id="drop-overlay">Drop the .ifc file to load it</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

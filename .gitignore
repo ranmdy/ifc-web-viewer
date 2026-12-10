@@ -1,0 +1,13 @@
+node_modules/
+dist/
+public/wasm/
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+target/
+runs/
+*.pt
