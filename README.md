@@ -36,14 +36,15 @@ The fragments worker and the wasm are bundled with the site, so nothing loads fr
 `public/models/Duplex_A_20110907.ifc` is the architectural model of the Duplex Apartment test files (IFC2x3, exported from Revit 2011). It has 4 storeys and about 1,460 property sets.
 
 Source: BSI (2020) "Duplex Apartment Test Files," buildingSMART International.
-https://github.com/buildingsmart-community/Community-Sample-Test-Files/tree/main/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment
-Licensed CC BY 4.0. The file is unmodified.
+https://github.com/buildingsmart-community/Community-Sample-Test-Files/tree/main/IFC%202.3.0.1%20%28IFC%202x3%29/Duplex%20Apartment
+
+The sample has its own licence, CC BY 4.0, separate from the code. The file is unmodified (SHA-256 starts b347a2c8).
 
 I also tested loading a second file with `Building-Structural.ifc` from https://github.com/buildingSMART/Sample-Test-Files (CC BY 4.0). It isn't bundled.
 
 ## Deploying to GitHub Pages
 
-`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with the official Pages actions. Pages > Source in the repo settings is set to "GitHub Actions". A push takes under a minute to go live.
+`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with the official Pages actions. Pages > Source in the repo settings is set to "GitHub Actions". A push takes about a minute to go live (my runs took 37 s to 62 s).
 
 A project page is served from `/<repo-name>/`, so the workflow passes `BASE_PATH=/<repo-name>/` to Vite, which here works out to `/ifc-web-viewer/`. For a `<user>.github.io` repo it would have to be `/` instead.
 
@@ -56,3 +57,20 @@ A project page is served from `/<repo-name>/`, so the workflow passes `BASE_PATH
 - Type property sets (through IsTypedBy) aren't shown, only the ones on the instance.
 - Revit exports rooms as solid IfcSpace boxes, so spaces start hidden.
 - Large files are limited by browser memory, since the conversion runs in the tab. I haven't tested anything bigger than a few MB.
+
+## Status and next steps
+
+Done: loading the bundled sample and user files (file picker or drop), orbit/pan/zoom, click selection, the property panel (class, name, GlobalId, storey, psets, quantities), storey and category toggles, and automatic deploys to Pages. The last deploy runs passed. I checked the live site on 2026-12-10, but could not reach it from my network when I did a final pass on 2026-12-25, so I haven't re-confirmed it since then.
+
+Open, roughly in the order I'd do them:
+
+- Show type property sets (IsTypedBy) next to the instance ones.
+- Only the first element is shown when several are selected. Multi-select with a combined view would be useful.
+- Test with a large IFC (tens of MB). The conversion runs in the main thread of the tab, so it may freeze the page, and I haven't measured it.
+- A search box for GlobalId or name.
+- Section planes, or a floor plan view, instead of toggling whole storeys.
+- A sharper README screenshot (the preview I captured it from is 800x500).
+
+## Licence
+
+The code is MIT, see LICENSE. The sample model is CC BY 4.0 from buildingSMART International, as described above.

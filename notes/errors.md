@@ -37,3 +37,9 @@ Happened after I switched to `world.camera.fitToItems()`. It animates the camera
 ## 2026-12-10, first Pages deploy
 
 No errors. The first Deploy run passed in 43 s. The live site loads the Duplex in about 2.3 s, and the wasm and worker are served from the Pages domain. I was worried the ignored `public/wasm/` would leave the build without the wasm, but `prebuild` runs inside `npm run build` on the runner as well, so it gets copied there too.
+
+## 2026-12-25, final pass
+
+Re-read the README against the code and the sample file. Checked: the version numbers match package.json, the 1,459 property sets and 4 storeys are what the file contains, and the sample's SHA-256 matches the file I downloaded. The claim that quantities only exist on spaces holds too (all 21 IfcElementQuantity sets, GSA Space Areas, are attached to IfcSpace). Fixed two small things: the sample source link had unencoded brackets in it, and I'd written that a deploy takes "under a minute" when the latest took 62 s.
+
+One thing still open: I could not reach https://ranmdy.github.io/ifc-web-viewer/ from my network today. curl timed out on all three Pages IPs and the browser pane timed out too, while github.com and the API answered, githubstatus.com reported everything operational, and the last three Deploy runs are green. It looks like a network problem on my side rather than the site, but I haven't confirmed the site loads since 2026-12-10.
